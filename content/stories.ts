@@ -277,6 +277,16 @@ export const STORIES: StoryMeta[] = [
     coverImageBig: '/images/blog/alkohol-tattoo-beratung(Big).jpg',
     coverAlt: 'Tätowiererin Kisha bespricht vor der Sitzung das Stencil mit einem Kunden im Studio in München',
   },
+  {
+    slug: 'partner-tattoo-muenchen',
+    publishedAt: '2026-12-03',
+    readingTime: '6 min',
+    category: 'Guide',
+    coverImage: '/images/blog/partner-tattoo-herzen.jpg',
+    coverImageBig: '/images/blog/partner-tattoo-herzen-unterarme(Big).jpg',
+    coverAlt: 'Partner Tattoo von Kisha, zwei gleiche kleine Herzen mit Punkten an den Unterarmen von zwei Menschen',
+    coverPositionMobile: '12% center',
+  },
 ]
 
 export function getStoryBySlug(slug: string): StoryMeta | undefined {
