@@ -35,13 +35,15 @@ export async function generateMetadata({
   const { locale, slug } = await params
   const meta = getStoryBySlug(slug)
   const t = await getTranslations({ locale, namespace: 'blog' })
-  const content = meta ? t.raw(`stories.${slug}`) as { title: string; excerpt: string; seoTitle?: string } : null
+  const content = meta ? t.raw(`stories.${slug}`) as { title: string; excerpt: string; seoTitle?: string; seoDescription?: string } : null
   return buildMetadata({
     // No brand here: the template in app/[locale]/layout.tsx appends " | Kisha Tattoo".
     // seoTitle is the short version for the SERP, where Google cuts at roughly 60
     // characters; the long headline stays on the page itself, where it reads better.
     title: content ? (content.seoTitle ?? content.title) : 'Article',
-    description: content?.excerpt ?? '',
+    // seoDescription is the snippet text for the SERP when the visible excerpt
+    // reads well on the page but answers the searcher's question too late.
+    description: content ? (content.seoDescription ?? content.excerpt) : '',
     path: meta?.canonicalPath ?? `/blog/${slug}`,
     locale,
     noIndex: isNoIndexLocale(`/blog/${slug}`, locale),
