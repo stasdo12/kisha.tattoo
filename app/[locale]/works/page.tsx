@@ -54,7 +54,7 @@ const ROW2A = [
 ]
 // Querformat 3:2 (1536×1024), a chest piece from shoulder to shoulder, so it gets the full width
 const ROW2K = {
-  src: '/images/work/kitsune-tattoo-brust.jpg',
+  src: '/images/work/kitsune-fuechse-tattoo-brust.jpg',
   alt: 'Japanisches Kitsune Tattoo Brust München — Kisha',
   tags: ['München'],
   name: 'Kitsune Brust — Japanisch',
@@ -282,6 +282,7 @@ export default async function GraphicWorksPage({
             alt={ROW2K.alt}
             tags={ROW2K.tags}
             name={ROW2K.name}
+            quality={90}
             sizes="100vw"
             className="g-works-row2"
             style={{ height: 'clamp(432px, 39.6vw, 672px)' }}

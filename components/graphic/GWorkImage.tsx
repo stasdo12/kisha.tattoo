@@ -10,9 +10,11 @@ interface Props {
   tags?: string[]
   name?: string
   className?: string
+  /** Optimizer quality, default 75. Fine dotwork shading on small source files smears at 75, so those pass 90. */
+  quality?: number
 }
 
-export function GWorkImage({ src, alt, sizes, style, tags, name, className }: Props) {
+export function GWorkImage({ src, alt, sizes, style, tags, name, className, quality }: Props) {
   return (
     <div className={className} style={{ position: 'relative', overflow: 'hidden', ...style }}>
       <Image
@@ -21,6 +23,7 @@ export function GWorkImage({ src, alt, sizes, style, tags, name, className }: Pr
         fill
         style={{ objectFit: 'cover' }}
         sizes={sizes}
+        quality={quality}
       />
       {/* Badges — top left: name first, then remaining tags */}
       {(name || (tags && tags.length > 0)) && (

@@ -157,9 +157,10 @@ export default async function JapanischesTattooMuenchen({
 
           {/* Kitsune chest piece: the whole piece full width, then two details. Landscape 3:2. */}
           <GWorkImage
-            src="/images/work/kitsune-tattoo-brust.jpg"
+            src="/images/work/kitsune-fuechse-tattoo-brust.jpg"
             alt="Japanisches Kitsune Tattoo Brust mit zwei Füchsen und Fuchsmasken München — KishaTattoo Irezumi"
             sizes="100vw"
+            quality={90}
             tags={['Irezumi', 'München', 'Kisha']}
             className="g-works-row2"
             style={{ height: 'clamp(432px, 39.6vw, 672px)', marginTop: '16px' }}
@@ -169,6 +170,7 @@ export default async function JapanischesTattooMuenchen({
               src="/images/work/kitsune-fuchsmaske-tattoo-schluesselbein.jpg"
               alt="Kitsune Fuchs mit Fuchsmaske Tattoo Schlüsselbein München — KishaTattoo Irezumi"
               sizes="(max-width: 767px) 100vw, 50vw"
+              quality={90}
               tags={['Irezumi', 'München', 'Kisha']}
               style={{ height: 'clamp(480px, calc(8px + 32vw), 720px)' }}
             />
@@ -176,6 +178,7 @@ export default async function JapanischesTattooMuenchen({
               src="/images/work/kitsune-fuchs-tattoo-schulter.jpg"
               alt="Kitsune Fuchs Tattoo Schulter München — KishaTattoo Irezumi"
               sizes="(max-width: 767px) 100vw, 50vw"
+              quality={90}
               tags={['Irezumi', 'München', 'Kisha']}
               style={{ height: 'clamp(480px, calc(8px + 32vw), 720px)' }}
             />
