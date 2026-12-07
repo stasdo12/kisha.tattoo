@@ -52,6 +52,13 @@ const ROW2A = [
   { src: '/images/work/familienwappen-fineline-tattoo-oberarm.jpg', alt: 'Fineline Familienwappen Tattoo Oberarm München — Kisha', tags: ['München'], name: 'Familienwappen — Fineline' },
   { src: '/images/work/wellen-blackwork-tattoo-schulter.jpg',       alt: 'Blackwork Wellen Tattoo Schulter München — Kisha',       tags: ['München'], name: 'Wellen — Blackwork'        },
 ]
+// Querformat 3:2 (1536×1024), a chest piece from shoulder to shoulder, so it gets the full width
+const ROW2K = {
+  src: '/images/work/kitsune-tattoo-brust.jpg',
+  alt: 'Japanisches Kitsune Tattoo Brust München — Kisha',
+  tags: ['München'],
+  name: 'Kitsune Brust — Japanisch',
+}
 // Hochformat 2:3 (1024×1536) + 4:5 (1200×1500) — 3-col slot is close to the photos' own ratio, so cover barely crops
 const ROW2B = [
   { src: '/images/work/nashornkaefer-wildblumen-tattoo-unterarm.jpg',          alt: 'Fineline Nashornkäfer Wildblumen Tattoo Unterarm München — Kisha',          tags: ['München'], name: 'Käfer & Wildblumen — Fineline' },
@@ -268,6 +275,17 @@ export default async function GraphicWorksPage({
               <GWorkImage key={img.src} src={img.src} alt={img.alt} tags={img.tags} name={img.name} sizes="(max-width: 767px) 100vw, 50vw" style={{ height: H_LARGE }} />
             ))}
           </div>
+
+          {/* ROW 2K — Full-width, the newest work (kitsune chest piece) */}
+          <GWorkImage
+            src={ROW2K.src}
+            alt={ROW2K.alt}
+            tags={ROW2K.tags}
+            name={ROW2K.name}
+            sizes="100vw"
+            className="g-works-row2"
+            style={{ height: 'clamp(432px, 39.6vw, 672px)' }}
+          />
 
           {/* ROW 2B — 3 equal columns, the works before those */}
           <div className="g-works-row9" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>

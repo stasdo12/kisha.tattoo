@@ -155,6 +155,24 @@ export default async function JapanischesTattooMuenchen({
             />
           </div>
 
+          {/* Kitsune chest piece, two details. Landscape 3:2, the slots here are about 3:2 on desktop. */}
+          <div className="g-gallery-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '16px' }}>
+            <GWorkImage
+              src="/images/work/kitsune-fuchsmaske-tattoo-schluesselbein.jpg"
+              alt="Kitsune Fuchs mit Fuchsmaske Tattoo Schlüsselbein München — KishaTattoo Irezumi"
+              sizes="(max-width: 767px) 100vw, 50vw"
+              tags={['Irezumi', 'München', 'Kisha']}
+              style={{ height: 'clamp(480px, calc(8px + 32vw), 720px)' }}
+            />
+            <GWorkImage
+              src="/images/work/kitsune-fuchs-tattoo-schulter.jpg"
+              alt="Kitsune Fuchs Tattoo Schulter München — KishaTattoo Irezumi"
+              sizes="(max-width: 767px) 100vw, 50vw"
+              tags={['Irezumi', 'München', 'Kisha']}
+              style={{ height: 'clamp(480px, calc(8px + 32vw), 720px)' }}
+            />
+          </div>
+
           <div className="g-gallery-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '16px' }}>
             <GWorkImage
               src="/images/home/works-04-god-japanese.jpg"
