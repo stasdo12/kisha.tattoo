@@ -11,6 +11,22 @@ import { UNIKAT_SLUGS } from '@/content/unikate'
 import { prepareUploads, MAX_FILES, UPLOAD_BUDGET_B } from '@/lib/shrink-image'
 import s from './booking.module.css'
 
+// WebMCP (W3C draft) turns the form into a tool an AI assistant in the visitor's
+// browser can fill in, e.g. ChatGPT's desktop app. Browsers without it ignore the
+// attributes. `toolautosubmit` stays off on purpose: the visitor presses send.
+const AGENT_TOOL = {
+  toolname: 'tattoo_enquiry',
+  tooldescription:
+    'Fill in a tattoo enquiry to Kisha, a tattoo artist in Munich. This is a request, not a confirmed appointment. ' +
+    'Kisha replies personally within 48 hours. The visitor checks the details and sends the form.',
+}
+
+/** What WebMCP adds to the submit event when an assistant filled in the form. */
+type AgentSubmitEvent = SubmitEvent & {
+  agentInvoked?: boolean
+  respondWith?: (result: Promise<string>) => void
+}
+
 export default function BookingPage() {
   const locale = useLocale()
   const t = useTranslations('booking')
@@ -42,16 +58,25 @@ export default function BookingPage() {
   function fail(key: typeof errorKey) {
     setErrorKey(key)
     setStatus('error')
+    return t(`form.${key}`)
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const event = e.nativeEvent as AgentSubmitEvent
+    const viaAgent = event.agentInvoked === true
+    const result = send(e.currentTarget, viaAgent)
+    // The assistant gets the same message the visitor sees on the page.
+    if (viaAgent) event.respondWith?.(result)
+  }
+
+  async function send(form: HTMLFormElement, viaAgent: boolean): Promise<string> {
     setStatus('submitting')
-    const raw = new FormData(e.currentTarget)
+    const raw = new FormData(form)
     const fd = new FormData()
     fd.append('name',  raw.get('name')  as string)
     fd.append('email', raw.get('email') as string)
-    fd.append('brief', `${entwurf ? `Unikat: ${entwurfName} (/tattoo-unikate/${entwurf})\n` : ''}Phone: ${raw.get('phone') || '—'}\nStyle: ${raw.get('style') || '—'}\nPlacement: ${raw.get('placement') || '—'}\nIdea: ${raw.get('idea') || '—'}\nWorked together: ${experience ?? '—'}`)
+    fd.append('brief', `${entwurf ? `Unikat: ${entwurfName} (/tattoo-unikate/${entwurf})\n` : ''}Phone: ${raw.get('phone') || '—'}\nStyle: ${raw.get('style') || '—'}\nPlacement: ${raw.get('placement') || '—'}\nIdea: ${raw.get('idea') || '—'}\nWorked together: ${experience ?? '—'}${viaAgent ? '\nFilled in by: AI assistant' : ''}`)
     // Every chosen file goes along, shrunk to fit the server's 1 MB request limit.
     const uploads = await prepareUploads(files)
     if (uploads.reduce((sum, f) => sum + f.size, 0) > UPLOAD_BUDGET_B) return fail('filesTooLarge')
@@ -61,11 +86,11 @@ export default function BookingPage() {
       if (res.ok) {
         trackFormSubmit('booking')
         setStatus('success')
-      } else {
-        fail(res.status === 413 ? 'filesTooLarge' : res.status === 415 ? 'filesType' : 'error')
+        return t('form.success')
       }
+      return fail(res.status === 413 ? 'filesTooLarge' : res.status === 415 ? 'filesType' : 'error')
     } catch {
-      fail('error')
+      return fail('error')
     }
   }
 
@@ -93,7 +118,7 @@ export default function BookingPage() {
             <p className={s.success}>{t('form.success')}</p>
           </div>
         ) : (
-          <form className={s.form} onSubmit={handleSubmit}>
+          <form className={s.form} onSubmit={handleSubmit} {...AGENT_TOOL}>
 
             <div className={s.row}>
               <label htmlFor="b-name" className={s.label}>{t('form.nameLabel')}</label>
