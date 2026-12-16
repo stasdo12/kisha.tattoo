@@ -47,8 +47,10 @@ const ROW2 = {
   tags: ['München'],
   name: 'Schlange Knie — Grafik',
 }
-// Hochformat 4:5 (880×1100), motif in the centre
+// Newest first. Pinselstrich 2:3 (1024×1536), the other two 4:5 (880×1100), motifs in the centre:
+// the 3-col slot is close to 2:3, so the 4:5 photos lose a little at the sides and stay whole
 const ROW2A = [
+  { src: '/images/work/abstraktes-pinselstrich-tattoo-schulter-huefte.jpg', alt: 'Abstraktes Pinselstrich Tattoo Schulter bis Hüfte München — Kisha', tags: ['München'], name: 'Pinselstrich — Grafik', quality: 90 },
   { src: '/images/work/familienwappen-fineline-tattoo-oberarm.jpg', alt: 'Fineline Familienwappen Tattoo Oberarm München — Kisha', tags: ['München'], name: 'Familienwappen — Fineline' },
   { src: '/images/work/wellen-blackwork-tattoo-schulter.jpg',       alt: 'Blackwork Wellen Tattoo Schulter München — Kisha',       tags: ['München'], name: 'Wellen — Blackwork'        },
 ]
@@ -269,10 +271,10 @@ export default async function GraphicWorksPage({
             style={{ height: 'clamp(432px, 39.6vw, 672px)' }}
           />
 
-          {/* ROW 2A — 2 equal columns, newest works */}
-          <div className="g-works-row3" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          {/* ROW 2A — 3 equal columns, newest works */}
+          <div className="g-works-row9" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
             {ROW2A.map((img) => (
-              <GWorkImage key={img.src} src={img.src} alt={img.alt} tags={img.tags} name={img.name} sizes="(max-width: 767px) 100vw, 50vw" style={{ height: H_LARGE }} />
+              <GWorkImage key={img.src} src={img.src} alt={img.alt} tags={img.tags} name={img.name} quality={img.quality} sizes="(max-width: 767px) 100vw, 33vw" style={{ height: H_LARGE }} />
             ))}
           </div>
 

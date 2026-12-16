@@ -219,19 +219,28 @@ export default async function GrafikTattooMuenchen({
                 style={{ height: 'clamp(720px, 50vw, 820px)' }}
               />
             </div>
-            <div className="g-gallery-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            {/* 4:5 + 4:5 + 2:3 — 3 col, the 4:5 photos lose a little at the sides and stay whole */}
+            <div className="g-works-row9" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
               <GWorkImage
                 src="/images/work/wellen-blackwork-tattoo-schulter.jpg"
                 alt="Blackwork Wellen Tattoo Schulter München — KishaTattoo"
-                sizes="(max-width: 767px) 100vw, 50vw"
+                sizes="(max-width: 767px) 100vw, 33vw"
                 tags={['Grafik', 'München', 'Kisha']}
                 style={{ height: 'clamp(720px, 50vw, 820px)' }}
               />
               <GWorkImage
                 src="/images/work/familienwappen-fineline-tattoo-oberarm.jpg"
                 alt="Fineline Familienwappen Tattoo Oberarm München — KishaTattoo"
-                sizes="(max-width: 767px) 100vw, 50vw"
+                sizes="(max-width: 767px) 100vw, 33vw"
                 tags={['Grafik', 'München', 'Kisha']}
+                style={{ height: 'clamp(720px, 50vw, 820px)' }}
+              />
+              <GWorkImage
+                src="/images/work/abstraktes-pinselstrich-tattoo-rippen.jpg"
+                alt="Abstraktes Pinselstrich Tattoo Rippen München — KishaTattoo"
+                sizes="(max-width: 767px) 100vw, 33vw"
+                tags={['Linework', 'München', 'Kisha']}
+                quality={90}
                 style={{ height: 'clamp(720px, 50vw, 820px)' }}
               />
             </div>

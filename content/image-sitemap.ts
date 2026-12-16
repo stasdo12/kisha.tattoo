@@ -30,6 +30,7 @@ export const CURATED_IMAGE_PAGES: SitemapImagePage[] = [
       { loc: "https://kisha.tattoo/images/work/4x4-fogel-tattoo-graphic.jpg", title: "Grafik Vogel Tattoo M\u00fcnchen \u2014 Kisha", caption: "Graphic bird tattoo by Kisha Tattoo M\u00fcnchen" },
       { loc: "https://kisha.tattoo/images/work/4x4-owl-tattoo-fineline.jpg", title: "Fineline Eule Tattoo M\u00fcnchen \u2014 Kisha", caption: "Fineline owl tattoo by Kisha \u2014 M\u00fcnchen" },
       { loc: "https://kisha.tattoo/images/work/4x4-sakura-tattoo.jpg", title: "Sakura Tattoo M\u00fcnchen \u2014 Kisha", caption: "Sakura cherry blossom tattoo by Kisha Tattoo M\u00fcnchen" },
+      { loc: "https://kisha.tattoo/images/work/abstraktes-pinselstrich-tattoo-schulter-huefte.jpg", title: "Abstraktes Pinselstrich Tattoo Schulter bis H\u00fcfte M\u00fcnchen \u2014 Kisha", caption: "Abstract brushstroke line tattoo from shoulder over the ribs to the hip by Kisha Tattoo M\u00fcnchen" },
       { loc: "https://kisha.tattoo/images/work/familienwappen-fineline-tattoo-oberarm.jpg", title: "Fineline Familienwappen Tattoo Oberarm M\u00fcnchen \u2014 Kisha", caption: "Fineline family crest upper arm tattoo by Kisha Tattoo M\u00fcnchen" },
       { loc: "https://kisha.tattoo/images/work/kitsune-fuechse-tattoo-brust.jpg", title: "Japanisches Kitsune Tattoo Brust M\u00fcnchen \u2014 Kisha", caption: "Two kitsune foxes with fox masks across the chest, black and grey tattoo by Kisha M\u00fcnchen" },
       { loc: "https://kisha.tattoo/images/work/wellen-blackwork-tattoo-schulter.jpg", title: "Blackwork Wellen Tattoo Schulter M\u00fcnchen \u2014 Kisha", caption: "Blackwork waves shoulder tattoo by Kisha Tattoo M\u00fcnchen" },
@@ -140,7 +141,8 @@ export const CURATED_IMAGE_PAGES: SitemapImagePage[] = [
       { loc: "https://kisha.tattoo/images/work/totenkopfschwaermer-taubenschwaenzchen-tattoo-arm.jpg", title: "Grafik Totenkopfschw\u00e4rmer Taubenschw\u00e4nzchen Tattoo Arm M\u00fcnchen \u2014 KishaTattoo", caption: "Grafik Totenkopfschw\u00e4rmer Taubenschw\u00e4nzchen Tattoo Arm M\u00fcnchen \u2014 KishaTattoo" },
       { loc: "https://kisha.tattoo/images/work/nashornkaefer-wildblumen-tattoo-unterarm.jpg", title: "Fineline Nashornk\u00e4fer Wildblumen Tattoo Unterarm M\u00fcnchen \u2014 KishaTattoo", caption: "Fineline Nashornk\u00e4fer Wildblumen Tattoo Unterarm M\u00fcnchen \u2014 KishaTattoo" },
       { loc: "https://kisha.tattoo/images/work/wellen-blackwork-tattoo-schulter.jpg", title: "Blackwork Wellen Tattoo Schulter M\u00fcnchen \u2014 KishaTattoo", caption: "Blackwork Wellen Tattoo Schulter M\u00fcnchen \u2014 KishaTattoo" },
-      { loc: "https://kisha.tattoo/images/work/familienwappen-fineline-tattoo-oberarm.jpg", title: "Fineline Familienwappen Tattoo Oberarm M\u00fcnchen \u2014 KishaTattoo", caption: "Fineline Familienwappen Tattoo Oberarm M\u00fcnchen \u2014 KishaTattoo" }
+      { loc: "https://kisha.tattoo/images/work/familienwappen-fineline-tattoo-oberarm.jpg", title: "Fineline Familienwappen Tattoo Oberarm M\u00fcnchen \u2014 KishaTattoo", caption: "Fineline Familienwappen Tattoo Oberarm M\u00fcnchen \u2014 KishaTattoo" },
+      { loc: "https://kisha.tattoo/images/work/abstraktes-pinselstrich-tattoo-rippen.jpg", title: "Abstraktes Pinselstrich Tattoo Rippen M\u00fcnchen \u2014 KishaTattoo", caption: "Abstraktes Pinselstrich Tattoo Rippen M\u00fcnchen \u2014 KishaTattoo" }
     ],
   },
   {
