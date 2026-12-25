@@ -5,7 +5,7 @@
 import type { Metadata } from 'next'
 import { buildLocationMetadata, LocationPageTemplate } from '@/components/graphic/LocationPageTemplate'
 
-const CONFIG = { citySlug: 'neufahrn', cityName: 'Neufahrn', travelMinutes: 20, path: '/tattoo-neufahrn' } as const
+const CONFIG = { citySlug: 'neufahrn', cityName: 'Neufahrn', path: '/tattoo-neufahrn' } as const
 
 export async function generateMetadata(
   { params }: { params: Promise<{ locale: string }> }
