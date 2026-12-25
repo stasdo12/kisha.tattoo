@@ -449,6 +449,13 @@ describe('locationServiceSchema', () => {
     expect(schema.description).toContain('15')
   })
 
+  it('names the area instead of a trip to Munich when no travel time is given', () => {
+    const { description } = locationServiceSchema({ cityName: 'Eching', citySlug: 'eching' })
+    expect(description).toContain('Münchner Norden')
+    expect(description).not.toContain('undefined')
+    expect(description).not.toContain('Minuten')
+  })
+
   it('url is built from citySlug', () => {
     expect(schema.url).toBe(`${SITE.url}/tattoo-freising`)
   })

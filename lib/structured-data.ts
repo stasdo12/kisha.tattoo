@@ -474,7 +474,8 @@ export function locationServiceSchema({
 }: {
   cityName: string
   citySlug: string
-  travelMinutes: number
+  /** Only for pages that still describe the trip to Munich; without it the text names the area. */
+  travelMinutes?: number
   locale?: string
 }) {
   const pageUrl = localeUrl(`/tattoo-${citySlug}`, locale)
@@ -482,7 +483,9 @@ export function locationServiceSchema({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: `Tattoo ${cityName} — KishaTattoo München`,
-    description: `KishaTattoo bietet professionelles Tatowieren für Kunden aus ${cityName}. Erreichbar in ca. ${travelMinutes} Minuten nach München.`,
+    description: `KishaTattoo bietet professionelles Tatowieren für Kunden aus ${cityName}. ${
+      travelMinutes ? `Erreichbar in ca. ${travelMinutes} Minuten nach München.` : 'Studio im Münchner Norden.'
+    }`,
     url: pageUrl,
     provider: { '@type': 'LocalBusiness', '@id': `${SITE.url}/#business`, name: SITE.name },
     areaServed: [

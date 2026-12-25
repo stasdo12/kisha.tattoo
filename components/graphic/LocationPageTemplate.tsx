@@ -16,7 +16,7 @@ import { CtaStrip } from '@/components/graphic/CtaStrip'
 export interface LocationPageConfig {
   citySlug: string       // i18n key under 'locations' namespace, e.g. 'eching'
   cityName: string       // Schema city name, e.g. 'Eching'
-  travelMinutes: number  // Drive time from Munich for LocalBusiness schema
+  travelMinutes?: number // Drive time from Munich for the schema text; omit where the page names the area instead
   path: string           // Canonical URL path, e.g. '/tattoo-eching'
 }
 
